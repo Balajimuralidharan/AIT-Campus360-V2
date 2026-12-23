@@ -1,0 +1,42 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+
+# Build files
+dist/
+build/
+*.spec.bak
+
+# Database backups
+*.sql
+*.sql.gz
+*.dump
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Windows installers
+*.exe
+
+# Installer build folders
+desktop/installer/
