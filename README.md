@@ -199,3 +199,24 @@ Portfolio 2: https://balajiwebfolio.vercel.app/
   **AIT Campus360 – Making Institute Management Smarter.**
 
 </p>
+---
+
+## Application Screenshots
+
+<table>
+<tr>
+<td align="center"><strong>Dashboard</strong><br><img src="screenshots/dashboard.png" width="280" alt="Dashboard"></td>
+<td align="center"><strong>Student Management</strong><br><img src="screenshots/students.png" width="280" alt="Student Management"></td>
+<td align="center"><strong>Student Enquiries</strong><br><img src="screenshots/student-enquiries.png" width="280" alt="Student Enquiries"></td>
+</tr>
+<tr>
+<td align="center"><strong>Attendance Management</strong><br><img src="screenshots/attendance.png" width="280" alt="Attendance Management"></td>
+<td align="center"><strong>Low Attendance Alerts</strong><br><img src="screenshots/low-attendance-alerts.png" width="280" alt="Low Attendance Alerts"></td>
+<td align="center"><strong>Reports & Analytics</strong><br><img src="screenshots/reports-analytics.png" width="280" alt="Reports and Analytics"></td>
+</tr>
+<tr>
+<td align="center"><strong>Billing & Payments</strong><br><img src="screenshots/billing.png" width="280" alt="Billing and Payments"></td>
+<td align="center"><strong>AI Assistant</strong><br><img src="screenshots/ai-assistant.png" width="280" alt="AI Assistant"></td>
+<td align="center"><strong>Excel Data Management</strong><br><img src="screenshots/excel-management.png" width="280" alt="Excel Data Management"></td>
+</tr>
+</table>
