@@ -1,88 +1,201 @@
-# Student Attendance Management System (Web + Windows Desktop)
+# AIT Campus360 – Smart Institute Management System
 
-Phase 1 starter: FastAPI + MySQL + React + Vite + pywebview.
+<p align="center">
 
-## Requirements
+  **AIT CAMPUS360 | VERSION 2.0**
+
+  *Smart Attendance • Student Management • AI-Powered Institute Administration*
+
+</p>
+
+---
+
+## About the Project
+
+**AIT Campus360** is a desktop-based institute management application designed to simplify and digitize everyday academic and administrative activities.
+
+Version 2.0 brings together student management, attendance tracking, enquiry management, billing, Excel data management, reports, and an AI assistant in one integrated application.
+
+The system uses a Python FastAPI backend, React frontend, and MySQL database, with a Windows desktop interface.
+
+## Key Features
+
+| Module | Description |
+|---|---|
+| Admin Secure Login | Secure administrator authentication |
+| Student Management | Manage student records and information |
+| Student Enquiries | Maintain and track student enquiries |
+| Attendance Management | Record and manage daily attendance |
+| Low Attendance Alerts | Identify students with low attendance |
+| Reports & Analytics | View attendance and institute reports |
+| AI Assistant | AI-powered assistance for institute operations |
+| Excel Data Management | Import and manage Excel records |
+| Billing & Payments | Generate invoices and manage fee payments |
+| Windows Desktop App | Run the application as a Windows desktop application |
+
+## Technology Stack
+
+**Backend**
+- Python
+- FastAPI
+- SQLAlchemy
+- MySQL
+- LangGraph / AI integration
+
+**Frontend**
+- React.js
+- Vite
+- JavaScript
+- CSS
+
+**Desktop Application**
+- PyWebView
+- PyInstaller
+- Inno Setup
+
+**Database**
+- MySQL 8.0+
+
+## Project Architecture
+
+```text
+AIT-Campus360-V2/
+│
+├── backend/
+│   ├── app/
+│   │   ├── ai/
+│   │   ├── routers/
+│   │   ├── services/
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   ├── models.py
+│   │   └── main.py
+│   │
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   │   ├── AIChat.jsx
+│   │   ├── App.jsx
+│   │   ├── Billing.jsx
+│   │   ├── ExcelDataManagement.jsx
+│   │   └── login.jsx
+│   │
+│   ├── package.json
+│   └── vite.config.js
+│
+├── desktop/
+│   ├── run_desktop.py
+│   ├── requirements.txt
+│   └── AttendAI.iss
+│
+├── .gitignore
+└── README.md
+```
+
+## Installation
+
+### Windows Desktop Application
+
+The Windows installer will be published under the GitHub Releases section.
+
+1. Download `AIT_Campus360_Setup.exe` from Releases.
+2. Install MySQL Server 8.0 or later.
+3. Configure the application database.
+4. Launch AIT Campus360.
+5. Sign in using the administrator credentials configured for your installation.
+
+### Developer Setup
+
+**Prerequisites**
+
 - Windows 10/11
 - Python 3.11+
 - Node.js 20+
-- MySQL Server 8+
-- VS Code (recommended)
+- MySQL Server 8.0+
+- Git
 
-## 1. Create the database
-Open MySQL Workbench or the MySQL command line and run:
+**1. Clone the repository**
 
-```sql
-CREATE DATABASE student_attendance
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+```bash
+git clone https://github.com/Balajimuralidharan/AIT-Campus360-V2.git
+cd AIT-Campus360-V2
 ```
 
-The backend creates the `students` table automatically when it starts.
-
-## 2. Backend setup
-Open a terminal in `backend`:
+**2. Configure the backend**
 
 ```powershell
+cd backend
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
 pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Edit `backend/.env` and set your actual MySQL username/password.
-Default example:
-`mysql+pymysql://root:YOUR_PASSWORD@127.0.0.1:3306/student_attendance`
+Edit `backend/.env` and configure your MySQL connection:
 
-Start the API:
-
-```powershell
-uvicorn app.main:app --reload
+```env
+DATABASE_URL=mysql+pymysql://YOUR_DB_USER:YOUR_PASSWORD@127.0.0.1:3306/YOUR_DATABASE
 ```
 
-Check:
-- API health: http://127.0.0.1:8000/health
-- Interactive API docs: http://127.0.0.1:8000/docs
-
-## 3. Web frontend setup
-Open a second terminal in `frontend`:
+**3. Start the backend**
 
 ```powershell
+uvicorn app.main:app --host 127.0.0.1 --port 8001
+```
+
+API documentation:
+
+- http://127.0.0.1:8001/docs
+
+**4. Start the frontend**
+
+Open another terminal:
+
+```powershell
+cd frontend
 npm install
 npm run dev
 ```
 
-Open the URL printed by Vite, usually http://127.0.0.1:5173.
+Open the local Vite URL displayed in your terminal.
 
-## 4. Windows desktop mode
-Keep the backend and Vite frontend running. Open a third terminal in `desktop`:
+## Security
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python run_desktop.py
-```
+- Database credentials must be configured locally.
+- Never commit `.env` files or private API keys.
+- Administrator passwords are hashed before storage.
+- Database backups containing real student information should not be published publicly.
 
-The desktop window opens the same React application. This starter uses the development server; later we can package it as an installable `.exe`.
+## Version Information
 
-## 5. Test the first module
-In the UI:
-1. Add a student with a unique roll number and email.
-2. Confirm the student appears in the table.
-3. Search by name, roll number or email.
-4. Edit a student's name, email or department.
-5. Delete a test record.
+| Detail | Information |
+|---|---|
+| Project | AIT Campus360 |
+| Version | 2.0.0 |
+| Application Type | Windows Desktop + Web Frontend |
+| Backend | FastAPI |
+| Frontend | React + Vite |
+| Database | MySQL |
+| Repository | Public GitHub Repository |
 
-You can also test in Swagger at `/docs`:
-- `POST /api/students`
-- `GET /api/students`
-- `GET /api/students/{student_id}`
-- `PUT /api/students/{student_id}`
-- `DELETE /api/students/{student_id}`
+## Developer
 
-## Project scope and next phases
-- This is the first working milestone: student CRUD and database connectivity.
-- Authentication, roles, attendance sessions, attendance marking, reporting and LangGraph agent tools are intentionally separate upcoming milestones.
-- Never put database passwords or API keys in frontend code or commit `.env`.
+**Balaji Muralidharan**
+
+Python Full Stack Developer | AI/ML Enthusiast
+
+GitHub: https://github.com/Balajimuralidharan
+
+Portfolio: https://balajiportfolio-omega.vercel.app/
+
+Portfolio 2: https://balajiwebfolio.vercel.app/
+
+---
+
+<p align="center">
+
+  **AIT Campus360 – Making Institute Management Smarter.**
+
+</p>
